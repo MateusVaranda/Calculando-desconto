@@ -29,8 +29,15 @@ const compras = [
     preco: 10
   }
 ];
+
 let totalcompra = 0;
+let quantidadeProdutos = compras.length;
+let maiorCompra = 0;
+let produtoMaiorCompra = "";
+
+
 for (let i = 0; i < compras.length; i++) {
+
   let produto = compras[i];
   let desconto = 0;
   let subtotal = produto.quantidade * produto.preco;
@@ -50,6 +57,13 @@ for (let i = 0; i < compras.length; i++) {
   let total = subtotal - desconto;
    totalcompra = totalcompra + total;
 
+  if (total > maiorCompra) {
+    maiorCompra = total;
+    produtoMaiorCompra = produto.produto;
+  }
+
+    console.log("--------------------");
+    console.log("Cliente:", cliente.nome);
     console.log("--------------------");
     console.log("Preço:", produto.preco);
     console.log("Produto:", produto.produto);
@@ -61,3 +75,6 @@ for (let i = 0; i < compras.length; i++) {
 
 console.log("====================");
 console.log("Total parcial da compra:", totalcompra);
+console.log("Quantidade de produtos:", quantidadeProdutos);
+console.log("Maior compra:", produtoMaiorCompra);
+console.log("Valor:", maiorCompra);
